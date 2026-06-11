@@ -3,134 +3,297 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>滚动的天空 - Rolling Sky</title>
+    <meta name="description" content="阴阳师-网易游戏官方网站，日本和风鬼怪题材卡牌养成手游">
+    <title>阴阳师 - 官方网站</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div id="game-container"></div>
-    
-    <!-- UI层 -->
-    <div id="ui-container">
-        <!-- 主菜单 -->
-        <div id="menu-screen" class="screen active">
-            <div class="menu-content">
-                <h1 class="title">ROLLING SKY</h1>
-                <div class="subtitle">科技风滚球冒险</div>
-                <button id="start-btn" class="btn btn-primary">开始游戏</button>
-                <button id="settings-btn" class="btn btn-secondary">设置</button>
-                <div class="best-score">最佳成绩: <span id="best-score-value">0</span></div>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">☯️</span>
+                <span class="logo-text">阴阳师</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active">首页</a>
+                <a href="#features" class="nav-link">游戏特色</a>
+                <a href="#characters" class="nav-link">式神介绍</a>
+                <a href="#gallery" class="nav-link">图库</a>
+                <a href="#news" class="nav-link">新闻</a>
+                <a href="#download" class="nav-link">下载</a>
+            </div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+    </nav>
+
+    <!-- 英雄区（Hero Section） -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title" data-text="阴阳师">
+                <span class="char">阴</span>
+                <span class="char">阳</span>
+                <span class="char">师</span>
+            </h1>
+            <p class="hero-subtitle">召唤你的式神，开启妖怪冒险！</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" id="downloadBtn">立即下载</button>
+                <button class="btn btn-secondary">查看详情</button>
             </div>
         </div>
+        <div class="hero-background">
+            <div class="floating-orb orb-1"></div>
+            <div class="floating-orb orb-2"></div>
+            <div class="floating-orb orb-3"></div>
+        </div>
+    </section>
 
-        <!-- 游戏界面 -->
-        <div id="game-screen" class="screen">
-            <div class="game-hud">
-                <div class="hud-item">
-                    <span class="label">等级</span>
-                    <span id="level-display" class="value">1</span>
+    <!-- 游戏特色 -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">游戏特色</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎭</div>
+                    <h3>独特剧情</h3>
+                    <p>融合日本和风文化与现代元素，打造沉浸式的故事体验</p>
                 </div>
-                <div class="hud-item center">
-                    <span class="label">得分</span>
-                    <span id="score-display" class="value">0</span>
+                <div class="feature-card">
+                    <div class="feature-icon">✨</div>
+                    <h3>精美画风</h3>
+                    <p>高质量的二次元美术风格，每个式神都独具魅力</p>
                 </div>
-                <div class="hud-item">
-                    <span class="label">生命</span>
-                    <span id="health-display" class="value">❤️❤️❤️</span>
+                <div class="feature-card">
+                    <div class="feature-icon">⚔️</div>
+                    <h3>策略战斗</h3>
+                    <p>丰富的阵容搭配和战术选择，体验真正的策略对战</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>社交互动</h3>
+                    <p>加入阴阳寮，与全球玩家联动，共同探索妖的世界</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎁</div>
+                    <h3>丰富福利</h3>
+                    <p>定期活动、登录礼包、充值返利，新手福利更是丰厚</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌟</div>
+                    <h3>持续更新</h3>
+                    <p>每月推出新式神、新玩法、新剧情，永不停歇的创新</p>
                 </div>
             </div>
-            <div id="pause-btn" class="control-btn">⏸</div>
         </div>
+    </section>
 
-        <!-- 暂停界面 -->
-        <div id="pause-screen" class="screen">
-            <div class="pause-content">
-                <h2>暂停</h2>
-                <button id="resume-btn" class="btn btn-primary">继续</button>
-                <button id="menu-btn" class="btn btn-secondary">返回菜单</button>
-            </div>
-        </div>
-
-        <!-- 游戏结束界面 -->
-        <div id="gameover-screen" class="screen">
-            <div class="gameover-content">
-                <h2>游戏结束</h2>
-                <div class="result-info">
-                    <div class="result-item">
-                        <span class="label">最后等级</span>
-                        <span id="final-level" class="value">1</span>
+    <!-- 式神介绍 -->
+    <section id="characters" class="characters">
+        <div class="container">
+            <h2 class="section-title">热门式神</h2>
+            <p class="section-subtitle">每个式神都有独特的背景故事与战斗能力</p>
+            <div class="characters-grid">
+                <div class="character-card">
+                    <div class="character-image" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);">
+                        <span class="character-rarity">SSR</span>
                     </div>
-                    <div class="result-item">
-                        <span class="label">最终得分</span>
-                        <span id="final-score" class="value">0</span>
+                    <h3>妲己</h3>
+                    <p>狐妖之中的传说，拥有神秘的魅惑之力</p>
+                    <div class="character-stats">
+                        <span class="stat">攻击力 ★★★★★</span>
+                        <span class="stat">防御力 ★★★☆☆</span>
                     </div>
                 </div>
-                <button id="retry-btn" class="btn btn-primary">重新开始</button>
-                <button id="menu-btn-gameover" class="btn btn-secondary">返回菜单</button>
-            </div>
-        </div>
 
-        <!-- 等级过关界面 -->
-        <div id="levelclear-screen" class="screen">
-            <div class="levelclear-content">
-                <h2>等级完成!</h2>
-                <div class="clear-info">
-                    <div class="clear-item">
-                        <span class="label">当前等级得分</span>
-                        <span id="level-score" class="value">0</span>
+                <div class="character-card">
+                    <div class="character-image" style="background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);">
+                        <span class="character-rarity">SSR</span>
                     </div>
-                    <div class="clear-item">
-                        <span class="label">���得分</span>
-                        <span id="total-score" class="value">0</span>
+                    <h3>大天狗</h3>
+                    <p>天狗一族的首领，威风堂堂的武士之心</p>
+                    <div class="character-stats">
+                        <span class="stat">攻击力 ★★★★☆</span>
+                        <span class="stat">防御力 ★★★★☆</span>
                     </div>
                 </div>
-                <button id="next-level-btn" class="btn btn-primary">下一关</button>
+
+                <div class="character-card">
+                    <div class="character-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <span class="character-rarity">SR</span>
+                    </div>
+                    <h3>樱花妖</h3>
+                    <p>四季变幻的精灵，舞动樱花花瓣的美妙身影</p>
+                    <div class="character-stats">
+                        <span class="stat">攻击力 ★★★☆☆</span>
+                        <span class="stat">防御力 ★★★★★</span>
+                    </div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-image" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                        <span class="character-rarity">SR</span>
+                    </div>
+                    <h3>玉藻前</h3>
+                    <p>古老的狐妖传说，散发着高贵的气质</p>
+                    <div class="character-stats">
+                        <span class="stat">攻击力 ★★★★☆</span>
+                        <span class="stat">防御力 ★★★☆☆</span>
+                    </div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-image" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                        <span class="character-rarity">R</span>
+                    </div>
+                    <h3>小鹿男</h3>
+                    <p>可爱的鹿类式神，拥有治愈的魔力</p>
+                    <div class="character-stats">
+                        <span class="stat">攻击力 ★★☆☆☆</span>
+                        <span class="stat">防御力 ★★☆☆☆</span>
+                    </div>
+                </div>
+
+                <div class="character-card">
+                    <div class="character-image" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">
+                        <span class="character-rarity">N</span>
+                    </div>
+                    <h3>青行灯</h3>
+                    <p>温柔的灯笼妖，陪伴你走过黑暗的夜晚</p>
+                    <div class="character-stats">
+                        <span class="stat">攻击力 ★☆☆☆☆</span>
+                        <span class="stat">防御力 ★★★☆☆</span>
+                    </div>
+                </div>
             </div>
         </div>
+    </section>
 
-        <!-- 设置界面 -->
-        <div id="settings-screen" class="screen">
-            <div class="settings-content">
-                <h2>设置</h2>
-                <div class="setting-item">
-                    <label>音效</label>
-                    <input type="checkbox" id="sound-toggle" checked>
+    <!-- 图库 -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2 class="section-title">游戏截图</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div class="gallery-overlay">
+                        <span class="gallery-text">主界面</span>
+                    </div>
                 </div>
-                <div class="setting-item">
-                    <label>音乐</label>
-                    <input type="checkbox" id="music-toggle" checked>
+                <div class="gallery-item" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <div class="gallery-overlay">
+                        <span class="gallery-text">式神收集</span>
+                    </div>
                 </div>
-                <div class="setting-item">
-                    <label>难度</label>
-                    <select id="difficulty-select">
-                        <option value="easy">简单</option>
-                        <option value="normal" selected>中等</option>
-                        <option value="hard">困难</option>
-                    </select>
+                <div class="gallery-item" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <div class="gallery-overlay">
+                        <span class="gallery-text">战斗场景</span>
+                    </div>
                 </div>
-                <button id="back-settings-btn" class="btn btn-primary">返回</button>
+                <div class="gallery-item" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                    <div class="gallery-overlay">
+                        <span class="gallery-text">副本挑战</span>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- 音频元素 -->
-    <audio id="bg-music" loop>
-        <source src="audio/background.mp3" type="audio/mpeg">
-    </audio>
-    <audio id="hit-sound"></audio>
-    <audio id="collect-sound"></audio>
-    <audio id="levelup-sound"></audio>
+    <!-- 新闻资讯 -->
+    <section id="news" class="news">
+        <div class="container">
+            <h2 class="section-title">最新资讯</h2>
+            <div class="news-grid">
+                <article class="news-card">
+                    <div class="news-date">2026-06-11</div>
+                    <h3>新式神「蒙古汗王」上线</h3>
+                    <p>英勇的蒙古汗王降临，带来全新的战斗体验。配合强大的被动效果，成为阵容中的中坚力量...</p>
+                    <a href="#" class="read-more">查看详情 →</a>
+                </article>
 
-    <!-- 脚本 -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="js/audio-manager.js"></script>
-    <script src="js/game-config.js"></script>
-    <script src="js/level-data.js"></script>
-    <script src="js/ball.js"></script>
-    <script src="js/obstacles.js"></script>
-    <script src="js/track.js"></script>
-    <script src="js/camera-controller.js"></script>
-    <script src="js/game-manager.js"></script>
-    <script src="js/ui-manager.js"></script>
+                <article class="news-card">
+                    <div class="news-date">2026-06-08</div>
+                    <h3>6月活动规划发布</h3>
+                    <p>本月将推出多个限时活动，包括式神祭、宝石塔等精彩玩法，新手玩家也有专属福利...</p>
+                    <a href="#" class="read-more">查看详情 →</a>
+                </article>
+
+                <article class="news-card">
+                    <div class="news-date">2026-06-05</div>
+                    <h3">版本2.5更新公告</h3>
+                    <p>新增首页UI优化、式神平衡调整、新地域副本等内容。提升游戏体验，敬请期待...</p>
+                    <a href="#" class="read-more">查看详情 →</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 下载区 -->
+    <section id="download" class="download">
+        <div class="container">
+            <h2 class="section-title">立即开始冒险</h2>
+            <p class="section-subtitle">支持多平台下载，随时随地开启妖的冒险</p>
+            <div class="download-buttons">
+                <button class="download-btn ios">
+                    <span class="platform-icon">🍎</span>
+                    <span>iOS 下载</span>
+                </button>
+                <button class="download-btn android">
+                    <span class="platform-icon">🤖</span>
+                    <span>Android 下载</span>
+                </button>
+                <button class="download-btn pc">
+                    <span class="platform-icon">💻</span>
+                    <span>PC 下载</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>关于游戏</h4>
+                    <ul>
+                        <li><a href="#">游戏介绍</a></li>
+                        <li><a href="#">官方视频</a></li>
+                        <li><a href="#">式神图鉴</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>社区互动</h4>
+                    <ul>
+                        <li><a href="#">论坛</a></li>
+                        <li><a href="#">微博</a></li>
+                        <li><a href="#">微信公众号</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>用户支持</h4>
+                    <ul>
+                        <li><a href="#">常见问题</a></li>
+                        <li><a href="#">客服中心</a></li>
+                        <li><a href="#">反馈建议</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>法律条款</h4>
+                    <ul>
+                        <li><a href="#">用户协议</a></li>
+                        <li><a href="#">隐私政策</a></li>
+                        <li><a href="#">联系我们</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 阴阳师 版权所有 | 网易游戏官方出品</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button class="scroll-to-top" id="scrollToTop">↑</button>
+
     <script src="js/main.js"></script>
 </body>
 </html>
