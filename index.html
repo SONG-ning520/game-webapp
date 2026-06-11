@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>滚动的天空 - Rolling Sky</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container"></div>
+    
+    <!-- UI层 -->
+    <div id="ui-container">
+        <!-- 主菜单 -->
+        <div id="menu-screen" class="screen active">
+            <div class="menu-content">
+                <h1 class="title">ROLLING SKY</h1>
+                <div class="subtitle">科技风滚球冒险</div>
+                <button id="start-btn" class="btn btn-primary">开始游戏</button>
+                <button id="settings-btn" class="btn btn-secondary">设置</button>
+                <div class="best-score">最佳成绩: <span id="best-score-value">0</span></div>
+            </div>
+        </div>
+
+        <!-- 游戏界面 -->
+        <div id="game-screen" class="screen">
+            <div class="game-hud">
+                <div class="hud-item">
+                    <span class="label">等级</span>
+                    <span id="level-display" class="value">1</span>
+                </div>
+                <div class="hud-item center">
+                    <span class="label">得分</span>
+                    <span id="score-display" class="value">0</span>
+                </div>
+                <div class="hud-item">
+                    <span class="label">生命</span>
+                    <span id="health-display" class="value">❤️❤️❤️</span>
+                </div>
+            </div>
+            <div id="pause-btn" class="control-btn">⏸</div>
+        </div>
+
+        <!-- 暂停界面 -->
+        <div id="pause-screen" class="screen">
+            <div class="pause-content">
+                <h2>暂停</h2>
+                <button id="resume-btn" class="btn btn-primary">继续</button>
+                <button id="menu-btn" class="btn btn-secondary">返回菜单</button>
+            </div>
+        </div>
+
+        <!-- 游戏结束界面 -->
+        <div id="gameover-screen" class="screen">
+            <div class="gameover-content">
+                <h2>游戏结束</h2>
+                <div class="result-info">
+                    <div class="result-item">
+                        <span class="label">最后等级</span>
+                        <span id="final-level" class="value">1</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">最终得分</span>
+                        <span id="final-score" class="value">0</span>
+                    </div>
+                </div>
+                <button id="retry-btn" class="btn btn-primary">重新开始</button>
+                <button id="menu-btn-gameover" class="btn btn-secondary">返回菜单</button>
+            </div>
+        </div>
+
+        <!-- 等级过关界面 -->
+        <div id="levelclear-screen" class="screen">
+            <div class="levelclear-content">
+                <h2>等级完成!</h2>
+                <div class="clear-info">
+                    <div class="clear-item">
+                        <span class="label">当前等级得分</span>
+                        <span id="level-score" class="value">0</span>
+                    </div>
+                    <div class="clear-item">
+                        <span class="label">���得分</span>
+                        <span id="total-score" class="value">0</span>
+                    </div>
+                </div>
+                <button id="next-level-btn" class="btn btn-primary">下一关</button>
+            </div>
+        </div>
+
+        <!-- 设置界面 -->
+        <div id="settings-screen" class="screen">
+            <div class="settings-content">
+                <h2>设置</h2>
+                <div class="setting-item">
+                    <label>音效</label>
+                    <input type="checkbox" id="sound-toggle" checked>
+                </div>
+                <div class="setting-item">
+                    <label>音乐</label>
+                    <input type="checkbox" id="music-toggle" checked>
+                </div>
+                <div class="setting-item">
+                    <label>难度</label>
+                    <select id="difficulty-select">
+                        <option value="easy">简单</option>
+                        <option value="normal" selected>中等</option>
+                        <option value="hard">困难</option>
+                    </select>
+                </div>
+                <button id="back-settings-btn" class="btn btn-primary">返回</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 音频元素 -->
+    <audio id="bg-music" loop>
+        <source src="audio/background.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="hit-sound"></audio>
+    <audio id="collect-sound"></audio>
+    <audio id="levelup-sound"></audio>
+
+    <!-- 脚本 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/audio-manager.js"></script>
+    <script src="js/game-config.js"></script>
+    <script src="js/level-data.js"></script>
+    <script src="js/ball.js"></script>
+    <script src="js/obstacles.js"></script>
+    <script src="js/track.js"></script>
+    <script src="js/camera-controller.js"></script>
+    <script src="js/game-manager.js"></script>
+    <script src="js/ui-manager.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
